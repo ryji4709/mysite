@@ -69,6 +69,12 @@ function App() {
     [notes],
   )
 
+  // Keying the list on the current set of ids remounts the subtree whenever a
+  // note is added or removed. This sidesteps a Chrome compositor bug where a
+  // sibling that shifts into a removed note's position is left with a stale,
+  // un-repainted region until the next scroll.
+  const listKey = sortedNotes.map((note) => note.id).join('-') || 'empty'
+
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
     if (!canSubmit) return
@@ -189,7 +195,7 @@ function App() {
               : `${sortedNotes.length} note${sortedNotes.length === 1 ? '' : 's'}`}
           </p>
 
-          <ul className="note-list">
+          <ul className="note-list" key={listKey}>
             {sortedNotes.map((note) => (
               <li key={note.id} className="note">
                 <div className="note-body">
