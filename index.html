@@ -67,23 +67,23 @@
           再生
         </button>
         <button id="btn-reset" type="button">最初から</button>
-        <label class="speed">
-          速度
-          <select id="speed">
-            <option value="1">×1</option>
-            <option value="3" selected>×3</option>
-            <option value="8">×8</option>
-            <option value="20">×20</option>
-            <option value="60">×60</option>
-          </select>
-        </label>
-        <label class="mode">
-          表示
-          <select id="mode">
-            <option value="kyushu" selected>九州 M3.5+</option>
-            <option value="japan">日本周辺 M6.0+</option>
-          </select>
-        </label>
+        <div class="segmented" role="group" aria-label="再生速度">
+          <span class="segmented-label">速度</span>
+          <button type="button" class="speed-btn" data-speed="1">×1</button>
+          <button type="button" class="speed-btn is-active" data-speed="3" aria-pressed="true">×3</button>
+          <button type="button" class="speed-btn" data-speed="8">×8</button>
+          <button type="button" class="speed-btn" data-speed="20">×20</button>
+          <button type="button" class="speed-btn" data-speed="60">×60</button>
+        </div>
+        <div class="segmented" role="group" aria-label="表示範囲">
+          <span class="segmented-label">表示</span>
+          <button type="button" class="mode-btn is-active" data-mode="kyushu" aria-pressed="true">
+            九州 M3.5+
+          </button>
+          <button type="button" class="mode-btn" data-mode="japan" aria-pressed="false">
+            日本 M6+
+          </button>
+        </div>
       </div>
       <div class="scrubber">
         <input

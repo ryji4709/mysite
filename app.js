@@ -25,8 +25,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const els = {
   play: document.getElementById("btn-play"),
   reset: document.getElementById("btn-reset"),
-  speed: document.getElementById("speed"),
-  mode: document.getElementById("mode"),
+  speedBtns: [...document.querySelectorAll(".speed-btn")],
+  modeBtns: [...document.querySelectorAll(".mode-btn")],
   timeline: document.getElementById("timeline"),
   clockDate: document.getElementById("clock-date"),
   clockTime: document.getElementById("clock-time"),
@@ -67,7 +67,7 @@ const state = {
   cursorMs: START_MS,
   nextIndex: 0,
   playing: false,
-  speed: Number(els.speed.value),
+  speed: 3,
   mode: "kyushu",
   maxMag: 0,
   raf: 0,
@@ -267,18 +267,33 @@ els.reset.addEventListener("click", () => {
   rebuildTo(START_MS);
 });
 
-els.speed.addEventListener("change", () => {
-  state.speed = Number(els.speed.value);
-});
-
-els.mode.addEventListener("change", async () => {
-  try {
-    await loadDataset(els.mode.value);
-  } catch (err) {
-    console.error(err);
-    els.clockDate.textContent = "読込失敗";
+function setActiveButtons(buttons, attr, value) {
+  for (const btn of buttons) {
+    const active = btn.dataset[attr] === value;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
   }
-});
+}
+
+for (const btn of els.speedBtns) {
+  btn.addEventListener("click", () => {
+    state.speed = Number(btn.dataset.speed);
+    setActiveButtons(els.speedBtns, "speed", btn.dataset.speed);
+  });
+}
+
+for (const btn of els.modeBtns) {
+  btn.addEventListener("click", async () => {
+    if (btn.dataset.mode === state.mode) return;
+    setActiveButtons(els.modeBtns, "mode", btn.dataset.mode);
+    try {
+      await loadDataset(btn.dataset.mode);
+    } catch (err) {
+      console.error(err);
+      els.clockDate.textContent = "読込失敗";
+    }
+  });
+}
 
 els.timeline.addEventListener("input", () => {
   stopPlayback();

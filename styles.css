@@ -232,13 +232,30 @@ button.primary[aria-pressed="true"] {
   background: linear-gradient(135deg, #3bb8a0, #1f7f6f);
 }
 
-.speed,
-.mode {
+.segmented {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.86rem;
+  gap: 0.3rem;
+}
+
+.segmented-label {
+  margin-right: 0.15rem;
+  font-size: 0.82rem;
   color: var(--mist);
+}
+
+.speed-btn,
+.mode-btn {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.84rem;
+}
+
+.speed-btn.is-active,
+.mode-btn.is-active {
+  background: rgba(59, 184, 160, 0.22);
+  border-color: rgba(59, 184, 160, 0.65);
+  color: #d7fff4;
 }
 
 .scrubber {
