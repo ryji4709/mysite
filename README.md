@@ -25,3 +25,7 @@ python3 scripts/fetch-quakes.py
 ```
 
 出典: [USGS Earthquake Catalog](https://earthquake.usgs.gov/fdsnws/event/1/)
+
+## ロゴ
+
+`assets/kumamon-logo.svg` は熊本の雰囲気を表すための**オリジナル・オマージュ**です。熊本県公式の「くまモン」商標・キャラクターとは無関係で、公式ロゴの複製ではありません。
